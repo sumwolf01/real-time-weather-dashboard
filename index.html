@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Real-Time Weather Dashboard</title>
+  <meta name="description" content="A real-time weather dashboard built with vanilla JavaScript and the Open-Meteo API." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="sky-bar" id="skyBar" aria-hidden="true"></div>
+
+  <div class="app">
+
+    <header class="header">
+      <div class="header__brand">
+        <span class="header__mark" aria-hidden="true">◐</span>
+        <div>
+          <p class="header__eyebrow">Station Readout</p>
+          <h1 class="header__title">Weather Dashboard</h1>
+        </div>
+      </div>
+      <p class="header__tagline">Live conditions, anywhere on the map.</p>
+    </header>
+
+    <main>
+
+      <section class="search" aria-label="City search">
+        <form id="searchForm" class="search__form" novalidate>
+          <label for="cityInput" class="search__label">Search a city</label>
+          <div class="search__row">
+            <input
+              type="text"
+              id="cityInput"
+              name="city"
+              class="search__input"
+              placeholder="Try “Mumbai” or “London”"
+              autocomplete="off"
+              aria-describedby="statusMessage"
+            />
+            <button type="submit" id="searchButton" class="search__button">
+              <span class="search__button-text">Search</span>
+            </button>
+          </div>
+        </form>
+
+        <div class="search__quick" role="group" aria-label="Quick city picks">
+          <button type="button" class="quick-chip" data-city="Kolkata">Kolkata</button>
+          <button type="button" class="quick-chip" data-city="Delhi">Delhi</button>
+          <button type="button" class="quick-chip" data-city="Mumbai">Mumbai</button>
+          <button type="button" class="quick-chip" data-city="London">London</button>
+          <button type="button" class="quick-chip" data-city="New York">New York</button>
+        </div>
+      </section>
+
+      <!-- Live region for status / error messages -->
+      <p id="statusMessage" class="status-message" role="status" aria-live="polite"></p>
+
+      <!-- Loading indicator -->
+      <div id="loadingIndicator" class="loading" hidden>
+        <span class="loading__spinner" aria-hidden="true"></span>
+        <span>Reading the instruments…</span>
+      </div>
+
+      <!-- Weather card -->
+      <section id="weatherCard" class="weather-card" hidden aria-label="Current weather">
+        <div class="weather-card__top">
+          <div>
+            <h2 id="cityName" class="weather-card__city">—</h2>
+            <p id="countryName" class="weather-card__country">—</p>
+          </div>
+          <div class="weather-card__icon" id="weatherIcon" aria-hidden="true">—</div>
+        </div>
+
+        <div class="weather-card__main">
+          <span id="temperature" class="weather-card__temp">—°</span>
+          <span id="condition" class="weather-card__condition">—</span>
+        </div>
+
+        <dl class="weather-grid">
+          <div class="weather-grid__item">
+            <dt>Feels like</dt>
+            <dd id="feelsLike">—</dd>
+          </div>
+          <div class="weather-grid__item">
+            <dt>Humidity</dt>
+            <dd id="humidity">—</dd>
+          </div>
+          <div class="weather-grid__item">
+            <dt>Wind speed</dt>
+            <dd id="windSpeed">—</dd>
+          </div>
+          <div class="weather-grid__item">
+            <dt>Wind direction</dt>
+            <dd id="windDirection">—</dd>
+          </div>
+          <div class="weather-grid__item">
+            <dt>Precipitation</dt>
+            <dd id="precipitation">—</dd>
+          </div>
+          <div class="weather-grid__item">
+            <dt>Weather code</dt>
+            <dd id="weatherCode">—</dd>
+          </div>
+        </dl>
+
+        <p id="lastUpdated" class="weather-card__updated">—</p>
+      </section>
+
+    </main>
+
+    <footer class="footer">
+      <p>Data from <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a> — no API key required.</p>
+    </footer>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

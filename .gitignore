@@ -1,0 +1,19 @@
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor / IDE
+.vscode/
+.idea/
+*.swp
+
+# Logs
+*.log
+npm-debug.log*
+
+# Dependency directories (in case any tooling is added later)
+node_modules/
+
+# Environment variables (not used by this project, kept as a safeguard)
+.env
+.env.local

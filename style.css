@@ -1,0 +1,407 @@
+/* ==========================================================================
+   Real-Time Weather Dashboard — Stylesheet
+   Design concept: a night-sky "instrument panel" — deep navy panels,
+   an amber (sun) / cyan (sky) accent pair, monospace data readouts.
+   ========================================================================== */
+
+:root {
+  /* Color tokens */
+  --bg-deep: #0f1626;
+  --bg-panel: #182238;
+  --bg-panel-raised: #1f2c47;
+  --accent-amber: #f2a53e;
+  --accent-amber-dim: #a97426;
+  --accent-cyan: #5ad1c9;
+  --text-primary: #eef2f7;
+  --text-muted: #93a1bb;
+  --text-faint: #5b6785;
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --danger: #f27858;
+  --danger-bg: rgba(242, 120, 88, 0.12);
+
+  /* Type */
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  /* Layout */
+  --radius: 14px;
+  --radius-sm: 8px;
+  --max-width: 640px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg-deep);
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Signature element: a thin atmospheric gradient strip along the top of
+   the page. Its color shifts with the current condition/time of day via
+   the --sky-start / --sky-end custom properties set from script.js. */
+.sky-bar {
+  height: 6px;
+  width: 100%;
+  --sky-start: #f2a53e;
+  --sky-end: #5ad1c9;
+  background: linear-gradient(90deg, var(--sky-start), var(--sky-end));
+  transition: background 0.8s ease;
+}
+
+.app {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem 3rem;
+}
+
+/* ---------- Header ---------- */
+
+.header {
+  margin-bottom: 2rem;
+}
+
+.header__brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.header__mark {
+  font-size: 1.75rem;
+  color: var(--accent-amber);
+  line-height: 1;
+}
+
+.header__eyebrow {
+  margin: 0 0 0.15rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-cyan);
+}
+
+.header__title {
+  margin: 0;
+  font-size: 1.7rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.header__tagline {
+  margin: 0.6rem 0 0;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+/* ---------- Search ---------- */
+
+.search {
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+.search__label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 0.5rem;
+}
+
+.search__row {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.search__input {
+  flex: 1;
+  min-width: 0;
+  background: var(--bg-deep);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-size: 1rem;
+  padding: 0.7rem 0.85rem;
+}
+
+.search__input::placeholder {
+  color: var(--text-faint);
+}
+
+.search__input:focus-visible {
+  outline: 2px solid var(--accent-cyan);
+  outline-offset: 1px;
+  border-color: var(--accent-cyan);
+}
+
+.search__button {
+  flex-shrink: 0;
+  background: var(--accent-amber);
+  color: #241705;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 0.7rem 1.3rem;
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.1s ease;
+}
+
+.search__button:hover {
+  background: #ffb454;
+}
+
+.search__button:active {
+  transform: translateY(1px);
+}
+
+.search__button:focus-visible {
+  outline: 2px solid var(--accent-cyan);
+  outline-offset: 2px;
+}
+
+.search__button:disabled {
+  background: var(--accent-amber-dim);
+  cursor: not-allowed;
+}
+
+.search__quick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.9rem;
+}
+
+.quick-chip {
+  background: transparent;
+  border: 1px solid var(--border-strong);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.02em;
+  border-radius: 999px;
+  padding: 0.35rem 0.75rem;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.quick-chip:hover {
+  border-color: var(--accent-cyan);
+  color: var(--accent-cyan);
+}
+
+.quick-chip:focus-visible {
+  outline: 2px solid var(--accent-cyan);
+  outline-offset: 2px;
+}
+
+/* ---------- Status / loading ---------- */
+
+.status-message {
+  min-height: 1.4rem;
+  margin: 0 0 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--danger);
+}
+
+.status-message:empty {
+  margin: 0;
+}
+
+.status-message.status-message--visible {
+  background: var(--danger-bg);
+  border: 1px solid rgba(242, 120, 88, 0.35);
+  border-radius: var(--radius-sm);
+  padding: 0.65rem 0.85rem;
+}
+
+.loading {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  margin-bottom: 1.25rem;
+}
+
+.loading__spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--border-strong);
+  border-top-color: var(--accent-cyan);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---------- Weather card ---------- */
+
+.weather-card {
+  background: linear-gradient(165deg, var(--bg-panel-raised), var(--bg-panel));
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+}
+
+.weather-card__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.weather-card__city {
+  margin: 0;
+  font-size: 1.4rem;
+  font-weight: 600;
+}
+
+.weather-card__country {
+  margin: 0.2rem 0 0;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.weather-card__icon {
+  font-size: 2.75rem;
+  line-height: 1;
+}
+
+.weather-card__main {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  margin: 1.25rem 0 1.5rem;
+}
+
+.weather-card__temp {
+  font-size: 3.25rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.weather-card__condition {
+  color: var(--accent-cyan);
+  font-family: var(--font-mono);
+  font-size: 1rem;
+}
+
+.weather-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  margin: 0;
+}
+
+.weather-grid__item {
+  background: var(--bg-panel);
+  padding: 0.75rem 0.9rem;
+}
+
+.weather-grid__item dt {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  margin-bottom: 0.25rem;
+}
+
+.weather-grid__item dd {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  color: var(--text-primary);
+}
+
+.weather-card__updated {
+  margin: 1.1rem 0 0;
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.02em;
+}
+
+/* ---------- Footer ---------- */
+
+.footer {
+  margin-top: 2rem;
+  text-align: center;
+}
+
+.footer p {
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+}
+
+.footer a {
+  color: var(--accent-cyan);
+}
+
+/* ---------- Responsive ---------- */
+
+@media (min-width: 560px) {
+  .weather-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 420px) {
+  .search__row {
+    flex-direction: column;
+  }
+
+  .search__button {
+    width: 100%;
+  }
+
+  .weather-card__temp {
+    font-size: 2.6rem;
+  }
+}
+
+/* ---------- Reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .sky-bar,
+  .search__button,
+  .loading__spinner {
+    transition: none;
+    animation-duration: 0.001ms !important;
+  }
+}
